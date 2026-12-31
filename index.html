@@ -442,12 +442,12 @@ background:radial-gradient(circle,#ffe38c52 1.3px,transparent 1.6px) 0 0/41px 41
 
 .dogMenu .bathCard{background:linear-gradient(#e7feff,#a5eee6);border-color:#57bdbb}
 .dogMenu .bathCard small{color:#235e65}
-.bathScreen{width:min(97vw,900px);min-height:0;flex:1;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;border:3px solid #ffc96f;border-radius:26px;background:#a0e1e3}
+.bathScreen{width:min(97vw,900px);min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;overflow:hidden;border:3px solid #ffc96f;border-radius:26px;background:#a0e1e3}
 #bathArt{width:100%;height:100%;touch-action:none;cursor:grab;background:linear-gradient(#5facae,#c9fbef 70%,#57bfc3)}
 #bathArt:active{cursor:grabbing}
 #bathText{background:linear-gradient(#fff5d5,#ffd99f);border-top:3px solid #fff9cd;padding:10px 12px 15px;text-align:center;display:grid;justify-items:center;gap:7px}
 #bathText b{font-size:clamp(18px,3.8vmin,25px)}
-#bathText small{display:block;color:#805035;max-width:470px;font-size:clamp(14px,2.4vmin,18px);text-wrap:balance}
+#bathText small{display:grid;align-content:center;min-height:2lh;color:#805035;max-width:470px;font-size:clamp(14px,2.4vmin,18px);text-wrap:balance}
 .bathBtns{display:flex;justify-content:center;gap:8px;align-items:stretch}
 .bathBtns button{font-size:clamp(13px,3.5vmin,17px);padding:9px 13px;min-height:43px}
 .washProgress{display:flex;gap:6px;max-width:100%}
@@ -457,8 +457,14 @@ background:radial-gradient(circle,#ffe38c52 1.3px,transparent 1.6px) 0 0/41px 41
 .washProgress .past{background:#96d775;color:#295c37}
 .bubbleRise{animation:drift 2.8s alternate ease-in-out infinite}
 @keyframes drift{to{transform:translateY(-13px)}}
-.dryPup{transform-origin:250px 250px;animation:shakeDog .16s ease-in-out 5 alternate}
-@keyframes shakeDog{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.dryPup{transform-origin:250px 296px;animation:shakeDog .8s ease-in-out}
+@keyframes shakeDog{
+ 0%,100%{transform:rotate(0)}
+ 10%,50%{transform:rotate(-5deg)}
+ 30%{transform:rotate(5deg)}
+ 70%{transform:rotate(4deg)}
+ 90%{transform:rotate(-2deg)}
+}
 .washSplash{animation:shine .5s ease-out forwards}
 @keyframes shine{0%{opacity:1}to{opacity:0;transform:translateY(-28px)}}
 @media(max-width:380px){.washProgress span{font-size:12px;padding:3px 6px}.washProgress svg{width:33px;height:27px}}
@@ -2449,9 +2455,12 @@ function bathroom(){
  const rim=rect(13,296,474,39,19,'#398eaa')+rect(12,293,476,34,16,'#fcf9dc')+rect(24,299,452,6,3,'white')+
   repeat(8,i=>group(i*50+76,363,.65,i%2?star(0,0,1.35):dot(0,0,8,'#fefad4')))+
   group(67,272,.8,oval(0,10,35,18,'#ffbb35')+dot(11,-8,19,'#ffd64d')+dot(17,-12,3,'#332a38')+oval(32,-3,10,4,'#fb8328')+oval(-8,7,18,8,'#ffdf55'));
- const dog=oval(250,272,95,88,'#efd59c')+oval(250,269,87,83,'#fff0cc')+group(250,188,3.56,puppyFace+(state.dirtyMouth?smeared:''))+
-  rim+[-1,1].map(d=>group(250+d*86,304,1,oval(0,3,36,26,'#d4ab72')+oval(0,0,35,25,'#fff1c8')+streak('M-11 13V22M11 13V22','#d9b685',3))).join('');
- return tile+tub+'<g id="bathedDog">'+dog+'</g>'+repeat(9,i=>'<g class="bubbleRise" style="animation-delay:-'+i*.67+'s">'+bubbles(i%2?24+i*7:476-i*7,164+(i*29)%117,6+i%4*3)+'</g>')+
+ // Каспер отряхивается за бортиком. Лапы остаются на нём.
+ const dog=oval(250,272,95,88,'#efd59c')+oval(250,269,87,83,'#fff0cc')+group(250,188,3.56,puppyFace+(state.dirtyMouth?smeared:''));
+ const paws=[-1,1].map(d=>group(250+d*86,304,1,oval(0,3,36,26,'#d4ab72')+oval(0,0,35,25,'#fff1c8')+streak('M-11 13V22M11 13V22','#d9b685',3))).join('');
+ return tile+tub+'<defs><clipPath id="aboveRim"><rect width="500" height="305"/></clipPath></defs>'+
+ '<g clip-path="url(#aboveRim)"><g id="bathedDog">'+dog+'</g></g>'+rim+paws+
+ repeat(9,i=>'<g class="bubbleRise" style="animation-delay:-'+i*.67+'s">'+bubbles(i%2?24+i*7:476-i*7,164+(i*29)%117,6+i%4*3)+'</g>')+
  '<g id="suds"></g><g id="washCursor" pointer-events="none"></g>'
 }
 function bathView(faceOnly=false){
