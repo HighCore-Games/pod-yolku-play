@@ -478,6 +478,83 @@ background:radial-gradient(circle,#ffe38c52 1.3px,transparent 1.6px) 0 0/41px 41
  .bathBtns button{padding:6px;font-size:13px;min-height:35px}
 }
 
+/* Снежная площадь и пассаж */
+.shortcut.downtown,#cityMap{background:linear-gradient(#dd7a35,#982d27);color:var(--cream)}
+@media(max-width:415px){
+ #hud:not(.startHud) .shortcut{padding:4px 6px;font-size:12px;gap:2px}
+ #hud:not(.startHud) .shortcut>svg{width:24px}
+}
+@media(max-width:349px){
+ #hud:not(.startHud) .shortcut>svg{display:none}
+}
+#district{background:#15444a;color:#53301f}
+#district[open]{display:flex;flex-direction:column;justify-content:stretch;align-items:stretch}
+.cityHead{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;flex:none;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));background:linear-gradient(#247165,#123f3a);border-bottom:3px solid #fbcd78;color:#fff4ce;text-align:center;text-shadow:0 2px #103535}
+.cityHead>div:first-of-type{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1.04}
+.cityHead b{font:900 clamp(19px,4.7vmin,30px)/1.1 Georgia,serif}
+.cityHead small{display:block;color:#ffdd91;font-size:clamp(11px,2.1vmin,15px);margin-top:3px}
+.cityHead .round{width:clamp(37px,7vmin,50px)}
+.cityHead .round svg,#cityPopup .round svg{height:100%;width:100%}
+#cityField{position:relative;flex:1;min-height:0;touch-action:none;overflow:hidden}
+#cityArt{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+#cityArt [data-place]{cursor:pointer}
+#cityArt [data-place]:hover{filter:brightness(1.09)}
+#cityMap,#cityPin{position:absolute;top:11px;left:12px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:clamp(12px,2.15vmin,17px);border:2px solid #ffcf77;box-shadow:var(--rim);border-radius:24px;padding:4px 12px 5px 6px;text-shadow:0 2px #612629;min-height:36px}
+#cityMap svg,#cityPin svg{height:1.65em;width:2em}
+#cityPin{right:12px;left:auto;background:#154843f2;color:#fff3c4;text-shadow:0 2px #062922}
+#cityStick{width:clamp(65px,15vmin,118px);aspect-ratio:1;position:absolute;bottom:15px;left:15px;border:3px solid #fefcedf2;box-shadow:0 3px 8px #15384a70,inset 0 0 0 2px #37829980;background:#174b61a1;border-radius:100%;display:grid;place-items:center;touch-action:none;cursor:grab}
+#cityStick:before,#cityStick:after{content:'';position:absolute;inset:7%;background:#fffae7;clip-path:polygon(40% 14%,50% 2%,60% 14%,40% 14%,40% 86%,60% 86%,50% 98%,40% 86%)}
+#cityStick:after{transform:rotate(90deg)}
+#cityStick i{width:54%;height:54%;border-radius:100%;background:radial-gradient(circle at 37% 22%,#fff5b4,#ffc649 46%,#f3842f 80%);box-shadow:0 4px #924223;border:2px solid #fff3ae;z-index:1}
+#cityFoot{position:relative;display:flex;gap:12px;justify-content:center;align-items:center;text-align:left;background:linear-gradient(#fff7df,#ffe3a3);border-top:4px solid #dfa453;box-shadow:0 -4px 10px #18315255;padding:12px 15px max(15px,env(safe-area-inset-bottom));flex:none;min-height:100px}
+.routeText{display:flex;align-items:center;gap:5px;width:min(51%,455px);line-height:1.14;font-size:clamp(16px,2.75vmin,23px)}
+.routeText>svg{width:clamp(60px,10vmin,92px);flex:none;overflow:visible}
+.routeText small{display:block;color:#854729;font-size:clamp(13px,2vmin,16px);font-weight:600;line-height:1.14;margin-top:3px;text-wrap:pretty}
+.cityBtns{display:flex;justify-content:center;gap:10px}
+.cityBtns button{padding:10px 15px;font-size:clamp(14px,2.2vmin,19px)}
+.cityBtns button .money,.cityTotal .money{color:#fff7c0}
+#cityPopup .sheet{width:min(465px,calc(100vw - 33px))}
+.itinerary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.itinerary button,.tillLine{background:linear-gradient(#fffeeb,#ffdda2);box-shadow:0 3px #ad6434;border:2px solid #dd954c;border-radius:18px;padding:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;line-height:1.1}
+.itinerary small .money{vertical-align:middle;color:#60391f}
+.itinerary small .money svg{height:1.55em;width:1.72em;margin:0}
+.itinerary button.recommended{background:linear-gradient(#dbffde,#82dfa9);border-color:#308b61;box-shadow:0 3px #1e6b56}
+.itinerary button>svg{height:52px;overflow:visible;margin:3px}
+.itinerary small,.tillLine small{font-size:13px;font-weight:600;display:block;margin-top:4px;color:#764125}
+.tillLine{flex-direction:row;text-align:left;justify-content:space-between;gap:8px;margin:9px 0}
+.tillLine>svg{width:16%}.tillLine>span:nth-child(2){flex:1}
+.tillLine .money{color:#805317}
+.tillLine button{background:#a83629;color:var(--cream);font-weight:900;border-radius:50%;width:34px;height:34px;font-size:21px}
+#cityList .money{display:inline-flex}
+.cityTotal,.cityTotal .next{width:100%}
+#cityList p{font-size:16px;margin:12px 0}
+ @media(max-width:450px){
+ .cityHead>div:first-of-type{position:static;transform:none;min-width:0}
+ .cityHead b{font-size:clamp(15px,4.7vw,21px)}
+ .cityHead .money{font-size:14px}
+ .cityHead .pocket{padding:5px 7px 5px 2px}
+ .cityHead .money svg{width:1.75em}
+}
+#cityArt .destination{animation:hopArrow .68s infinite ease-in-out alternate}
+@keyframes hopArrow{to{transform:translateY(-9px)}}
+#cityArt .pathLight{animation:pathLight 1s linear infinite}
+@keyframes pathLight{to{stroke-dashoffset:-26}}
+@media(max-width:735px) and (min-height:501px){
+ #cityFoot{flex-direction:column;gap:9px;min-height:135px;padding:7px 10px max(13px,env(safe-area-inset-bottom))}
+ .routeText{width:min(100%,430px);justify-content:center}.routeText>svg{width:51px}
+ .cityBtns{width:min(100%,420px)}
+ .cityBtns button{min-height:43px;padding:8px 11px;flex:auto}
+}
+@media(max-height:500px){
+ .cityHead{padding:4px 9px 6px}.cityHead .round{width:34px}.cityHead b{font-size:18px}.cityHead small{font-size:11px}
+ #cityFoot{min-height:72px;padding:6px 9px 10px;gap:6px}.routeText{font-size:15px;flex:1}
+ .routeText small{font-size:12px}.routeText>svg{width:41px}.cityBtns{gap:7px}.cityBtns button{min-height:40px;padding:7px 9px;font-size:13px}
+ #cityMap,#cityPin{top:6px;min-height:30px;padding:3px 8px}#cityStick{bottom:8px;left:8px}
+ .itinerary{grid-template-columns:repeat(3,1fr)}.itinerary button{font-size:14px}
+ .itinerary button>svg{height:32px}.itinerary small{font-size:11px}
+}
+
+
 </style></head>
 <body>
 <main id="game" aria-label="Под ёлку">
@@ -515,6 +592,26 @@ background:radial-gradient(circle,#ffe38c52 1.3px,transparent 1.6px) 0 0/41px 41
   <div class="actions"><button data-action="close" class="next">Вернуться</button></div>
  </div></dialog>
 <div id="reward" role="status"></div><dialog id="outing" aria-label="Прогулка и магазин"></dialog>
+<dialog id="district" aria-label="Прогулка по городу">
+ <header class="cityHead">
+  <button class="round" data-city="back" aria-label="Назад"></button>
+  <div><b id="cityTitle"></b><small id="cityTime"></small></div>
+  <div class="pocket" id="cityBalance"></div>
+ </header>
+ <div id="cityField">
+  <svg id="cityArt" aria-label="Коснись места, чтобы подойти, или веди пальцем для движения" role="img"></svg>
+  <button id="cityMap" data-city="map">Куда?</button>
+  <button id="cityPin" data-city="pin" hidden></button>
+  <div id="cityStick" aria-hidden="true"><i></i></div>
+ </div>
+ <div id="cityFoot"></div>
+ <dialog id="cityPopup" aria-labelledby="cityHeading"><div class="sheet">
+  <h2 id="cityHeading"></h2>
+  <button class="round close" data-city="dismiss" aria-label="Закрыть"></button>
+  <div id="cityList"></div>
+ </div></dialog>
+</dialog>
+
 <dialog id="unbox" aria-labelledby="boxTitle">
  <div class="unboxLayout">
   <header><span id="boxNumber"></span><h2 id="boxTitle"></h2><strong id="boxFrom"></strong></header>
@@ -1070,10 +1167,7 @@ function feast(){return rect(0,300,620,368,0,berry)+rect(0,317,620,345,0,'#812f2
 
 // На доске для каждой линии ровно столько материала, сколько нужно.
 // При слиянии вес двух деталей 2^n сохраняется, лишние не выпускаются.
-function newBoard(h){
- const pieces=[0,1,2,null,2,0,null,1,1,null,0,2,null,2,1,0];
- return pieces.map((v,j)=>v===null?null:(h*3+v)*10)
-}
+function newBoard(){return Array(16).fill(null)}
 const owner=v=>Math.floor(v/10);
 const tier=v=>v%10;
 const finalLevel=id=>items[id].chain.length-1;
@@ -1119,7 +1213,7 @@ function boardView(focusIndex=-1){
  sparkIndex=-1
 }
 function supply(){
- if(goal(state.id))return;
+ if(!paid(state.id)||goal(state.id))return;
  let n=Math.min(4,shortage(state.id));
  clearPick();
  for(let i=0;i<state.board.length&&n>0;i++)if(state.board[i]===null){state.board[i]=state.id*10;n--}
@@ -1194,7 +1288,7 @@ boardBox.addEventListener('click',e=>{
 
 const saveKey='pod-yolku-evening-2';
 function fresh(){
- return {momAtHome:true,dirtyMouth:false,step:'intro',started:false,guide:false,h:0,id:0,sel:0,board:newBoard(0),merges:0,albums:homes.map(()=>({placed:[],toys:[]})),
+ return {purchases:[],basket:[],momAtHome:true,dirtyMouth:false,step:'intro',started:false,guide:false,h:0,id:0,sel:0,board:newBoard(),merges:0,albums:homes.map(()=>({placed:[],toys:[]})),
  meals:homes.map(()=>({n:0,cut:0})),dish:0,returnTo:'shop',paper:0,ribbon:2,on:true,hintAt:null,seen:0,complete:0,from:'shop',review:0}
 }
 function restore(){
@@ -1623,10 +1717,10 @@ function landing(){
  const ongoing=!['shop','ready','room'].includes(s.step);
  const hint=ongoing?(s.step==='merge'?'Собери заказ':s.step==='party'?'Время подарков!':s.step==='end'?'Праздник начался!':'Продолжим?'):n<3?(n?'Под ёлкой '+n+' из 3':s.h===5?'Последний дом! Открой письма':s.h===0?'С добрым утром!':dayPhase(dayTime())+' · '+homes[s.h][0]):cooked(s.h)?'Всё готово!':'Пора накрыть на стол';
  const sub=ongoing?(headers[s.step]||items[s.id].title):n===0?homes[s.h][2]:n<3&&s.h>=4?'Подарки '+n+'/3 · '+homes[s.h][3]+(cooked(s.h)?' ✓':''):n<3?'Ждут подарки · '+missing().map(i=>items[i].who.replaceAll(' ','\u00a0')).join(', '):cooked(s.h)?'Каспер уже позвал гостей.':needsGroceries(s.h)&&missingGroceries(s.h).length?'Купи продукты для салата.':'Готовим '+homes[s.h][3].toLowerCase()+'.';
- const primary=ongoing?action('resume','Продолжить'):n<3?action('shop',n?'Ещё подарок':'Взять заказ'):cooked(s.h)?action('party','Вручить подарки'):action('localDish',needsGroceries(s.h)&&missingGroceries(s.h).length?'За продуктами':'Готовить');
+ const primary=ongoing?action('resume','Продолжить'):n<3?action('shop',n?'Ещё подарок':'За подарками'):cooked(s.h)?action('party','Вручить подарки'):action('localDish',needsGroceries(s.h)&&missingGroceries(s.h).length?'За продуктами':'Готовить');
  return `<div class="lower hub">${banner(hint,sub)}<div class="dock">${medallion('orders','Заказы','orders',n<3?3-n:'✓')}${medallion('kitchen','Кухня','kitchen',cooked(s.h)?'✓':'')}${primary}${medallion('album','Альбом','journal',s.complete||'')+medallion('lights','Огоньки','light')}</div></div>`
 }
-const guideRows=()=>[['Соедини две одинаковые детали. Каспер найдёт пару, если попросить.',cart],['Завяжи бант и подпиши бирку. Чтобы исправить имя, коснись подарка под ёлкой.',group(0,4,.79,gift(red))],['Купи продукты для салата в магазине. Приготовь блюдо и вручи три подарка.',group(0,0,.45,platter(0,7))],['За подарки и блюда дают монеты. Хочешь ещё? Нажми «Каспер» и поиграй с ним.',kasper()],['Часы покажут план на день. Навести все шесть домов и открой свои подарки в полночь.',book]].map(([t,s])=>'<div class="steps">'+mark(s)+'<span>'+t+'</span></div>').join('');
+const guideRows=()=>[['Выбери письмо и иди в ТЦ. Коснись витрины, положи набор в корзину и оплати на кассе.',iconArt.pack],['Соединяй одинаковые детали купленного набора. Каспер поможет найти пару.',cart],['Завяжи бант и подпиши бирку. Чтобы исправить имя, коснись подарка под ёлкой.',group(0,4,.79,gift(red))],['Купи продукты для салата в магазине. Приготовь блюдо и вручи три подарка.',group(0,0,.45,platter(0,7))],['Заработай монеты на почте в городе или в играх с Каспером.',kasper()],['Часы покажут план на день. Навести все шесть домов и открой свои подарки в полночь.',book]].map(([t,s])=>'<div class="steps">'+mark(s)+'<span>'+t+'</span></div>').join('');
 const strip=(name,text)=>'<div class="bubble">'+mark(name==='dog'?kasper():vasilisa())+'<span>'+text+'</span></div>';
 const meter=(n,max)=>'<div class="meter" aria-label="'+n+' из '+max+'">'+repeat(max,i=>'<i class="'+(i<n?'done':'')+'"></i>')+'</div>';
 function contents(){
@@ -1638,13 +1732,13 @@ function contents(){
    body=`<div class="greeting">${mark(group(0,-4,.48,together()))}<p>Сегодня 31 декабря! Помоги Василисе и Касперу обойти шесть домов до полуночи. А потом открой свои подарки.</p></div>`;
    bt=action('yes','Да, покажите')+plain('no','Пропустить');break;
   case 'again':
-   body='<p>Начать с первого дома? Открытки сбросятся. Монеты и покупки останутся.</p>';
+   body='<p>Начать с первого дома? Письма и подарки обновятся. Монеты, еда и вещи Каспера останутся.</p>';
    bt=action('intro','Оставить')+plain('erase','Начать заново');break;
   case 'guide':body=guideRows();bt=action('startGuide','Начать')+plain('no','Без подсказок');break;
   case 'shop':
-   body=strip('girl',s.guide?'Выбери письмо, потом нажми «Взять заказ».':'Для кого соберём подарок?')+
-   '<div class="choice">'+missing().map(i=>`<button class="pick" data-gift="${i}" aria-pressed="${i===s.sel}">${mark(portrait(i))}<span><b>${items[i].who}</b><strong>${goal(i)?'Подарок собран!':items[i].title}</strong><small>«${items[i].hint}»</small></span>${mark(icons[i]())}</button>`).join('')+'</div>';
-   bt=action('order',goal(s.sel)?'Забрать заказ':'Взять заказ');break;
+   body=strip('girl',paid(s.sel)?'Купленный набор ждёт в мастерской.':'Выбери письмо и купи набор в ТЦ. Потом собери подарок.')+
+   '<div class="choice">'+missing().map(i=>`<button class="pick" data-gift="${i}" aria-pressed="${i===s.sel}">${mark(portrait(i))}<span><b>${items[i].who}</b><strong>${goal(i)?'Подарок собран!':items[i].title+(paid(i)?' · Куплено':s.basket.includes(i)?' · В корзине':' · '+giftPrice(i)+' мон.')}</strong><small>«${items[i].hint}»</small></span>${mark(icons[i]())}</button>`).join('')+'</div>';
+   bt=action('order',orderLabel(s.sel));break;
   case 'merge':
    body='<div class="assignment">'+mark(portrait(s.id))+'<span>'+item.who+' · '+item.title+'</span></div>'+recipeLine(s.id);
    canvas='board';bt=boardControls();break;
@@ -1759,6 +1853,14 @@ function closeWindow(){
 }
 function go(next){
  const s=state;
+ if(next==='city'){
+  if(!s.started){startAt='city';return go('askCity')}
+  if(step==='intro'){
+   if(s.opening||s.step==='chimes')return go('resume');
+   step=['end','party'].includes(s.step)?s.step:'room';page()
+  }
+  return showCity()
+ }
  if(next==='market'||next==='walk')return openTrip(next);
  if(next==='close')return closeWindow();
  if(next==='schedule')return dayPlan();
@@ -1786,8 +1888,11 @@ function go(next){
   step='intro';return page()
  }
  if(next==='ask'||next==='askCook'){startAt=next==='ask'?'shop':'menu';next='ask'}
+ if(next==='askCity')next='ask';
  if(next==='yes')next='guide';
- if(next==='startGuide'||next==='no'){s.started=true;s.guide=next==='startGuide';s.returnTo='room';next=startAt==='shop'?'dawn':startAt}
+ if(next==='startGuide'||next==='no'){s.started=true;s.guide=next==='startGuide';s.returnTo='room';
+  if(startAt==='city'){step=s.step='room';save();page();return showCity()}
+  next=startAt==='shop'?'dawn':startAt}
  if(next==='wake')next='room';
  if(next==='wish')return strike();
  if(next==='resume'){step=s.step;progress=0;clearPick();return page()}
@@ -1804,11 +1909,13 @@ function go(next){
  }
  if(next==='ball'){addToy(...ballSpot());return}
  if(next==='order'){
+  if(!missing().includes(s.sel))return;
+  if(!paid(s.sel))return showCity(state.basket.includes(s.sel));
   if(s.id!==s.sel){s.paper=s.sel%4;s.ribbon=(s.sel+2)%4;s.hintAt=null}
   s.id=s.sel;next=goal(s.id)?'decorate':'merge'
  }
  if(next==='shop'&&!missing().length)next='ready';
- if(next==='decorate'&&!goal(s.id))return;
+ if(next==='decorate'&&(!paid(s.id)||!goal(s.id)))return;
  if(next==='hint'&&step==='bow')s.hintAt=null;
  if(step==='wrap'&&next==='tie'&&s.paper===s.ribbon)s.ribbon=(s.paper+2)%4;
  if(step==='hint'&&next==='ready'){
@@ -1847,7 +1954,7 @@ function go(next){
  if(next==='person'){s.seen=(s.seen+1)%3;save();return page()}
  if(next==='advance'){
   if(s.h>=5||s.complete<=s.h)return;
-  s.h++;s.board=newBoard(s.h);s.sel=s.id=s.h*3;s.paper=s.id%4;s.ribbon=(s.paper+2)%4;s.hintAt=null;
+  s.h++;s.board=newBoard();s.sel=s.id=s.h*3;s.paper=s.id%4;s.ribbon=(s.paper+2)%4;s.hintAt=null;
   next='room'
  }
  if(next==='album'&&step!=='memory'){s.from=step==='room'?s.step:step;s.backPerson=s.seen}
@@ -1862,8 +1969,7 @@ copy.addEventListener('click',e=>{
  else if(data.bow!==undefined){editDraft({style:+data.bow});page()}
  else if(data.gift!==undefined){
   s.sel=+data.gift;
-  copy.querySelectorAll('[data-gift]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gift===s.sel)));
-  $('orderButtons').querySelector('[data-action="order"]').textContent=goal(s.sel)?'Забрать заказ':'Взять заказ';save()
+  save();return page()
  }else if(data.dish!==undefined){s.dish=+data.dish;go(cooked(s.dish)?'served':'cook')}
  else if(data.person!==undefined){s.seen=+data.person;save();page()}
  else if(data.memory!==undefined){s.review=+data.memory;s.seen=0;go('memory')}
@@ -1938,9 +2044,13 @@ if(state.step==='cook'&&[0,4].includes(state.dish))state.meals[state.dish].stock
 const coinSvg=mark(dot(0,0,36,'#aa541a')+dot(0,-3,34,'#ffec8b')+dot(0,-3,28,'#f9ad1e')+dot(0,-2,23,'#f6c333')+group(0,-3,.72,'<use href="#star" fill="#ad5917"/>')+star(20,-26,.6,cream));
 const money=n=>'<span class="money">'+coinSvg+n+'</span>';
 function sideButtons(){
+ const city='<button class="shortcut downtown" data-action="city">'+mark(group(0,0,.93,house()+group(31,8,.49,pineTree)))+'Город</button>';
+ if(step==='intro')return '<div class="shortcuts">'+city+'</div>';
+ const accessible=['room','ready','party','end'].includes(step);
  return '<div class="shortcuts"><button class="shortcut" data-action="market" aria-label="Магазин. Монеты '+wallet.coins+'">'+money(wallet.coins)+'<span>Магазин</span></button>'+
- (step==='intro'?'':'<button class="shortcut" data-action="walk">'+mark(kasper())+'Каспер</button>')+'</div>'
+ (accessible?city:'')+'<button class="shortcut" data-action="walk">'+mark(kasper())+'Каспер</button></div>'
 }
+
 let toastTimer;
 function earn(n,reason){
  wallet.coins+=n;
@@ -2047,7 +2157,7 @@ function shopView(note=''){
  const racks=pet?shelfRow(dogItems)+shelfRow(gear.slice(0,3))+shelfRow(gear.slice(3)):
   shelfRow(stocks[0],0)+shelfRow(stocks[4],4);
  const hint=pet?'Нажми на товар или ценник. Еда продаётся по три порции.':order?'Тебе нужны продукты для блюда «'+homes[tripDish][3]+'».':'Нажми на продукт или купи всё для одного салата.';
- let buy=tripBtn('exit',panel.open?'Назад':'К ёлке');
+ let buy=tripBtn('exit',town?'В город':panel.open?'Назад':'К ёлке');
  if(returnFetch)buy=tripBtn('resumeFetch','К Касперу');
  else if(order&&!missingGroceries(tripDish).length)buy=tripBtn('startDish','Готовить');
  else if(order&&pet)buy=tripBtn('ingredients','За продуктами');
@@ -2496,7 +2606,7 @@ function drawWash(){
  const title=done?'Чистый и пушистый!':['Намыль Каспера','Смой пену','Вытри насухо'][phase]+' · '+hit.size+'/'+areas.length;
  const hint=done?'Каспер отряхнулся. Можно снова играть!':(tiny?'Коснись мордочки.':'Проведи по кружкам или коснись их.')+' '+(phase===0?'Появится пена.':phase===1?'Смоем все пузырьки.':'Собери капельки.');
  $('bathText').innerHTML='<div class="washProgress">'+washNames.map((name,i)=>'<span class="'+(phase>i?'past':phase===i?'current':'')+'">'+mark(group(0,0,.92,washTools[i]))+(phase>i?'✓':name)+'</span>').join('')+'</div><b>'+title+'</b><small>'+hint+'</small><div class="bathBtns">'+
- (done?tripBtn('walk','К Касперу')+tripBtn('exit','К ёлке','plain'):tripBtn('washSpot',['Намылить','Смыть','Вытереть'][phase])+(phase===0&&!hit.size?tripBtn(tiny?'bath':'face',tiny?'Всё тело':'Только мордочка','plain'):''))+'</div>';
+ (done?tripBtn('walk','К Касперу')+tripBtn('exit',town?'В город':'К ёлке','plain'):tripBtn('washSpot',['Намылить','Смыть','Вытереть'][phase])+(phase===0&&!hit.size?tripBtn(tiny?'bath':'face',tiny?'Всё тело':'Только мордочка','plain'):''))+'</div>';
  if(done)$('bathedDog').classList.add('dryPup');
  else $('bathText').querySelector('[data-trip="washSpot"]').setAttribute('aria-label',washNames[phase]+'. '+washZones[areas.find(i=>!hit.has(i))][2])
 }
@@ -2532,7 +2642,7 @@ function walkView(){
  <button data-trip="fetch" class="walkCard">${mark(product[wallet.toy][2])}<span>Принеси!<small>Брось игрушку и угости пса. До 5 монет.</small></span></button>
  <button data-trip="guard" class="walkCard">${mark(group(0,20,.75,pile))}<span>Каспер, фу!<small>Что под снегом? За верный ответ 2 монеты. Рекорд · ${wallet.best}/5</small></span></button>
  <button data-trip="bath" class="walkCard bathCard">${mark(sponge)}<span>Помыть Каспера<small>${state.dirtyMouth?'Отмой мордочку или искупай целиком.':'Пена, тёплый душ и пушистое полотенце.'}</small></span></button>
- <div class="shopFoot">${tripBtn('market','В магазин')+tripBtn('exit',panel.open?'Назад':'К ёлке','plain')}</div></div></div>`;
+ <div class="shopFoot">${tripBtn('market','В магазин')+tripBtn('exit',town?'В город':panel.open?'Назад':'К ёлке','plain')}</div></div></div>`;
  sizeTrip()
 }
 function sizeTrip(){
@@ -2550,6 +2660,7 @@ function openTrip(mode,dish=null){
 function exitTrip(cookNow=false){
  stopLoop();run=null;bath=null;returnFetch=false;outing.close();
  const requested=tripDish;tripDish=null;tripPage='';
+ if(town){paintDistrict();cityControls();return}
  if(cookNow&&requested!==null){state.dish=requested;go('cook')}
  else page()
 }
@@ -2570,7 +2681,7 @@ function tripAction(key){
  if(key==='startDish')return exitTrip(true);
  if(key==='openKitchen'){
   const meal=Number(shopTab);
-  exitTrip();
+  exitTrip();if(town)leaveCity();
   if(!state.started)return go('askCook');
   if(step==='intro')return go('resumeCook');
   state.returnTo=step==='room'?state.step:step;
@@ -2910,5 +3021,566 @@ const altArt=[
 ];
 
 
-arrangeFamily();if(state.started)save();initScene();page()
+// Квитанции принадлежат конкретным письмам этого прохождения.
+const paid=id=>state.purchases.includes(id);
+const giftPrice=id=>2+id%3;
+const cartPrice=()=>state.basket.reduce((sum,id)=>sum+giftPrice(id),0);
+const orderLabel=id=>paid(id)?goal(id)?'Забрать заказ':'Собрать подарок':state.basket.includes(id)?'Перейти к кассе':'В торговый центр';
+function restorePurchases(){
+ const s=state;
+ if(s.purchases)return;
+ // В старой версии стартовые детали уже лежали на поле. Сохраняем начатые работы.
+ s.purchases=s.albums.flatMap(a=>a.placed.map(p=>p.id));s.basket=[];
+ for(const id of missing()){
+  const inWork=id===s.id&&[s.step,s.returnTo,s.from].some(k=>['merge','decorate','wrap','tie','bow','hint'].includes(k));
+  if(inWork||s.board.some(v=>v!==null&&owner(v)===id&&tier(v)>0))s.purchases.push(id)
+ }
+ s.board=s.board.map(v=>v!==null&&paid(owner(v))?v:null)
+}
+function payForGifts(){
+ const s=state,ids=s.basket,total=cartPrice();
+ if(!town?.indoor||nearDoor()!==4||!cityPopup.open)return;
+ if(!ids.length||total>wallet.coins||ids.some(i=>paid(i)||!missing().includes(i)))return;
+ wallet.coins-=total;
+ for(const id of ids){
+  s.purchases.push(id);
+  // Четыре стартовые детали из каждого набора. Остальные лежат в его коробке.
+  let left=4;
+  s.board=s.board.map(v=>{
+   if(v!==null||!left)return v;
+   left--;return 10*id
+  })
+ }
+ s.sel=ids.includes(s.sel)?s.sel:ids[0];s.basket=[];
+ save();
+ cityPopup.close();town.receipt=ids.length;town.suggest=5;
+ paintDistrict();cityControls()
+}
+
+
+// Город и пассаж нарисованы в координатах одной пешеходной зоны.
+const frost='#fffaf1',brass='url(#foil)',snowBlue='#a3cbdf';
+function signText(word,y,size,color=cream,width=210){
+ const font=Math.min(size,width/(Math.max(1,word.length)*.59));
+ return `<text x="0" y="${y}" font-family="Trebuchet MS,Arial,sans-serif" text-anchor="middle" font-weight="900" font-size="${font}" fill="${color}">${word}</text>`
+}
+function shopSign(label,y,c,width=238){
+ return group(0,y,1,rect(-width/2-3,-23,width+6,53,13,'#48283b')+rect(-width/2-2,-24,width+4,48,13,brass)+rect(-width/2+2,-20,width-4,40,9,c)+
+  dot(13-width/2,0,3,gold)+dot(width/2-13,0,3,gold)+signText(label,8,26,frost,width-35))
+}
+function winterFir(x,y,k){
+ const crown=repeat(3,j=>{
+  const w=56-j*10,h=66-j*4;
+  return group(0,-21-j*30,1,fill(`M${-w} 0L0-${h}L${w} 0Q0 24-${w} 0`,j?'#19725f':'#0e5051')+
+   fill(`M${-w+5}-5L0-${h+4}L${w-4}-6Q${w*.7} 1 ${w*.38}-8Q6 13-13-5Q-28 2-${w-5}-5`,'#b4dce6')+
+   fill(`M${4-w}-9L0-${h+6}L${w-6}-10Q17-17 9-7Q-8-2-22-12Z`,frost))
+ });
+ return group(x,y,k,oval(3,0,65,13,'#568ab94f')+rect(-8,-43,16,43,4,cocoa)+crown+
+  repeat(7,i=>dot(Math.sin(i*2.35)*(36-i*2.6),-27-12*i,4,i%2?gold:'#fa5d53')))
+}
+function squareLamp(x,y){
+ return group(x,y,1,oval(4,4,27,6,'#54799a6e')+rect(-5,-123,10,120,4,'#224159')+rect(-14,-10,28,13,5,'#28485f')+
+  dot(0,-124,64,'url(#lampGlow)')+rect(-16,-147,32,43,6,'#163049')+rect(-12,-142,24,34,4,'#ffb238')+
+  rect(-8,-139,15,28,6,'#fff5b9')+fill('M-21-146L0-167L21-146Z',ink)+streak('M-19-147L0-164L19-147',frost,6)+group(0,-89,.6,holly()))
+}
+function litPane(x,y,w,h,indoor=false){
+ return group(x,y,1,rect(-w/2-5,-h-3,w+10,h+10,7,'#562d30')+rect(-w/2,-h,w,h,5,indoor?'#376075':'#ffc769')+
+  fill(`M${-w/2} 0V${-h}H${w*.34}L${-w*.36} 0Z`,'#fff8cb77')+streak(`M0-${h}V0M${-w/2}-${h*.58}h${w}`,'#713c37',5)+rect(-w/2-7,-3,w+14,11,5,indoor?gold:frost))
+}
+function entryDoor(x,y,w,h){
+ return group(x,y,1,rect(-w/2-6,-h-6,w+12,h+6,8,'#492734')+rect(-w/2,-h,w,h,5,'#27736a')+
+  rect(-w/2+6,7-h,w-12,h*.58,4,'#ffd575')+streak(`M0${-h+7}v${h*.58}M${6-w/2}${-h*.72}h${w-12}`,ink,4)+
+  rect(-w/2+6,24-h*.55,w-12,h*.24,3,'#175250')+dot(w/2-11,4-h*.31,4,brass)+group(0,-h*.72,.52,holly()))
+}
+function awning(width,c){
+ return repeat(11,i=>group((i-5)*width/11,0,1,rect(-width/22-1,-14,width/11+1.6,29,6,'#521e3185')+rect(-width/22-1,-18,width/11+2,29,5,i%2?'#fff1c8':c)))+
+  streak('M'+(-width/2)+'-18H'+(width/2),'#fff7dd',6)
+}
+const routeNames=['Продукты','Торговый центр','Парк','Дом','Почта','Кухня'];
+function streetShop(j){
+ const wall=['#d37343','#cb4746','','#bf6043','#6288a6','#ec9c51'][j],trim=['#246051','#922342','','#246458','#334577','#9b3542'][j];
+ let body=oval(0,0,151,27,'#40619840');
+ if(j===2){
+  body+=winterFir(-87,1,1.22)+winterFir(85,1,1.3)+winterFir(119,4,.65)+
+   streak('M-77-4V-80Q-77-166 0-166Q77-166 77-80V-4','#5a3931',18)+
+   streak('M-82-87Q-76-172 0-172T82-87',frost,9)+group(0,-115,1,shopSign('Парк',0,'#1b6453',168))+
+   group(-95,-31,.92,dot(0,-8,32,'#aed8ef')+dot(-3,-13,30,frost)+dot(0,-56,23,frost)+streak('M-22-33Q0-26 22-33',red,9)+rect(-27,-84,54,10,3,ink)+rect(-17,-104,34,25,5,ink)+dot(8,-60,3,cocoa)+dot(-8,-60,3,cocoa)+fill('M-1-56L19-49L-1-49Z','#ed852d'))+
+   group(84,-54,1,rect(-6,0,12,54,4,cocoa)+dot(0,0,38,'#185361')+dot(0,0,34,gold)+group(0,0,.72,puppyFace));
+ }else{
+  const big=j===1,shop=j===0||j===5,w=big?278:232,h=big?202:164;
+  body+=rect(-w/2,-h,w,h,8,'#713739')+rect(-w/2,-h,w,h-12,9,wall)+
+   repeat(6,i=>rect(-w/2,-23-i*24,w,2,1,'#79313833'))+
+   [-1,1].map(d=>rect(w*d/2-6,-h,12,h-6,3,'#ffe0ab')).join('');
+  if(shop||big){
+   body+=rect(-w/2-10,-h-14,w+20,41,9,trim)+rect(-w/2-13,-h-17,w+26,15,8,frost);
+   if(big)body+=fill('M-74-205L0-265L74-205Z',trim)+streak('M-77-201L0-262L77-201',frost,10)+group(0,-225,.69,gift('#e23143',0,'#ffc450'));
+  }else{
+   body+=fill('M-137-148L0-237L137-148Z',trim)+streak('M-132-151L0-235L132-151','#6b3644',21)+streak('M-133-159L0-243L133-159',frost,14)+
+    group(0,-200,.51,j===4?iconArt.orders:holly())
+  }
+  body+=rect(-w/2-2,-15,w+4,16,6,'#925747');
+  for(const d of [-1,1]){
+   const x=d*(big?92:77);
+   body+=litPane(x,-31,big?57:47,big?85:63)+group(x,-49,.54,big?gift(d===1?'#357f92':red,0,cream):j===0?(d===1?apple:carrot):j===5?(d===1?cup:cupcake):holly())
+  }
+  body+=entryDoor(0,-8,big?81:61,big?110:94)+rect(-55,-7,110,13,4,'#b38965')+rect(-62,-3,124,11,4,frost)+
+   (shop||big?group(0,big?-130:-110,1,awning(w+10,big?'#e83e49':trim)):group(-120,-118,1,firCord(240,15)))+
+   shopSign(j===3?homes[state.h][0]:routeNames[j],big?-166:shop?-145:-148,trim,big?276:234);
+  if(big)body+=group(-132,-208,1,firCord(264,11));
+  if(j===4)body+=group(-105,-4,1,rect(-22,-59,44,59,8,'#b72e37')+rect(-25,-65,50,12,5,frost)+rect(-16,-50,32,7,3,ink)+group(0,-27,.37,iconArt.orders));
+  else body+=winterFir(-w/2+3,4,.49);
+  body+=oval(w/2-17,0,36,9,'#efffff')
+ }
+ return body
+}
+function townSquare(){
+ const [sky,haze,light]=skyColors(dayTime());
+ let scene=`<defs><linearGradient id="dayOverTown" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset=".68" stop-color="${haze}"/><stop offset="1" stop-color="${light}"/></linearGradient><linearGradient id="snowGround" x2=".18" y2="1"><stop stop-color="#b1d6e5"/><stop offset=".5" stop-color="#e7f7ff"/><stop offset="1" stop-color="#81b7ce"/></linearGradient></defs>`+
+  rect(-1200,-890,3600,1100,0,sky)+rect(-1200,-50,3600,260,0,'url(#dayOverTown)')+dot(260,73,43,'#fff4bf')+dot(260,73,110,'url(#lampGlow)')+
+  fill('M-600 213L-90 59L77 148L305 88L410 155L659 63L820 150L1011 82L1400 206V355H-600Z','#719bc0')+
+  repeat(29,i=>group(-598+i*76,223,1,rect(-35,-62-(i*19)%72,75,170,3,['#3d6784','#477e97','#577fa1'][i%3])+repeat(6,j=>rect(-23+j%3*19,-50-(i*19)%72+Math.floor(j/3)*22,9,13,1,(i+j)%3?'#ffc376':'#385679'))))+
+  rect(-1250,197,3600,1800,0,'url(#snowGround)')+repeat(22,i=>winterFir(-670+i*107,238,.64+i%5*.083));
+ for(const y of [398,758]){
+  scene+=rect(-850,y-63,2650,141,54,'#8bbdd5')+rect(-850,y-59,2650,125,52,'#d7eff8')+
+   repeat(58,i=>group(-375+i*32,y+Math.sin(i*.26)*10,1,oval(0,2,6,11,'#a8cddd')+oval(0,-1,6,10,'#c8e3f0'),i%2?-26:28));
+ }
+ for(const x of [325,635])scene+=rect(x-43,391,86,360,36,'#d7eff8');
+ scene+=repeat(70,i=>group(-159+i*187%1310,257+i*137%639,1,oval(0,0,4+i%7,2,'white')));
+ for(const x of [-149,-74,1030,1117])for(let i=0;i<5;i++)scene+=winterFir(x,411+i*107,1.14);
+ scene+=squareLamp(325,340)+squareLamp(635,340)+squareLamp(38,686)+squareLamp(924,686)+
+  repeat(14,i=>winterFir(-230+i*109,1020+i%2*47,1.23));
+ return scene
+}
+
+function passage(){
+ let s=rect(-1200,-890,3600,2790,0,'#4e2833')+rect(-1100,180,3400,1580,0,'#d68c61')+
+  '<defs><pattern id="tiledHall" width="104" height="84" patternUnits="userSpaceOnUse">'+rect(0,0,104,84,0,'#ffdea5')+
+  fill('M0 42L52 0L104 42L52 84Z','#f3be88')+fill('M0 42L7 36L14 42L7 48Z','#ffc592')+'</pattern></defs>'+
+  rect(-1100,196,3400,1570,0,'url(#tiledHall)')+
+  repeat(11,i=>group(-410+178*i,210,1,rect(-72,-280,144,332,58,'#b9724d')+rect(-64,-269,128,321,58,'#44748d')+
+   streak('M0-268V0M-59-166H59',cream,5)+dot(7,-184,20,'#fcebb4')+winterFir(-3,-35,.75)))+
+  rect(-720,53,2700,53,7,'#723d39')+rect(-720,59,2700,6,2,gold)+repeat(7,i=>group(-450+i*310,38,1,firCord(310,41)))+
+  [-1,1].map(d=>group(480+d*155,314,1,rect(-14,-371,28,370,7,'#db873f')+rect(-10,-372,8,370,3,'#f9d174')+rect(-24,-33,48,33,6,'#ad6237')+group(0,-201,.86,holly()))).join('')+
+  repeat(2,i=>group(0,395+i*355,1,rect(-700,-53,2360,115,8,'#9b2643')+rect(-700,-45,2360,97,5,'#c9404b')+streak('M-700-37h2360M-700 44h2360',gold,3)+
+   repeat(40,j=>group(-492+j*48,0,1,fill('M-10 0L0-10L10 0L0 10Z','#e6855688')))));
+ return s+repeat(8,i=>group(-420+i*240,1000,1,rect(-93,-93,186,197,17,'#973d33')+rect(-100,-106,200,40,9,brass)+group(0,-114,.97,gift(red)) ))
+}
+function mallDisplay(j){
+ const trim=['#27706b','#774484','#274f82','#276155','#a12737','#704082'][j];
+ let body=oval(0,6,145,22,'#86412358');
+ if(j<3){
+  const id=state.h*3+j,taken=paid(id),held=state.basket.includes(id),who=items[id].who;
+  body+=rect(-130,-216,260,220,15,'#703733')+rect(-125,-210,250,195,9,trim)+rect(-111,-143,222,128,5,'#ffd7a3')+
+   rect(-103,-137,206,113,6,'#512942')+rect(-96,-126,192,103,7,'#7c3e3a')+
+   repeat(2,i=>group(0,-88+i*51,1,rect(-103,-1,206,13,3,'#331e29')+rect(-111,-6,222,12,4,'#de8f43')+rect(-111,-6,222,3,1,gold)+
+    [-1,1].map(d=>group(d*76,-27,.49,i===1?gift(d===1?'#39957d':red,0,cream):art[items[id].chain[d===1?0:1]])).join('')))+
+   shopSign(who,-192,trim,266)+group(0,-148,1,awning(253,trim))+
+   rect(-58,-123,116,95,16,'#ffe9b7')+dot(0,-80,60,'url(#lampGlow)')+
+   group(0,-78,1.08,icons[id]())+
+   shopSign(taken?'Куплено ✓':held?'В корзине':items[id].title,-17,taken?'#115c54':trim,266)+
+   (taken||held?'':group(89,-91,1,rect(-32,-22,64,44,12,'#723c25')+rect(-32,-26,64,44,12,gold)+dot(-13,-4,12,'#e28d12')+star(-13,-4,.71)+group(13,-6,1,signText(''+giftPrice(id),10,25,cocoa)),9))
+ }else if(j===4){
+  body+=rect(-12,-187,24,124,3,'#65383d')+shopSign('Касса',-171,trim,177)+group(-35,-100,1.21,portrait(3))+
+   rect(-118,-76,236,81,12,'#762d33')+rect(-111,-67,222,61,9,trim)+rect(-126,-82,252,20,7,'url(#foil)')+
+   group(60,-105,1,rect(-29,-25,58,50,5,ink)+rect(-23,-19,46,22,3,'#adffbe')+group(0,-9,1,signText(String(cartPrice()),7,20,ink))+rect(-38,3,76,21,6,'#3f5055')+streak('M-17 13H18',cream,4))+
+   group(0,-37,.82,iconArt.pack)
+ }else if(j===3){
+  body+=rect(-99,-173,198,181,9,trim)+group(0,-9,1,litPane(-46,0,78,129,true)+litPane(46,0,78,129,true))+shopSign('На улицу',-172,trim,213)+group(0,-77,1.13,dot(0,0,35,trim)+iconArt.back)
+ }else{
+  body+=rect(-110,-196,220,197,12,trim)+shopSign('Мастерская',-174,trim)+
+  rect(-96,-144,192,88,7,'#58213a')+repeat(5,i=>group(-71+i*35,-86,1,rect(-15,-49,30,70,6,colors[i%4])+rect(-15,-49,30,70,6,'url(#stripe)')))+
+  rect(-124,-66,248,67,7,'#944636')+rect(-129,-70,258,19,5,brass)+group(0,-71,.95,gift(red,1,gold))+group(84,-93,.76,bow(gold))
+ }
+ return body
+}
+function winterGirl(){
+ const coat='#b1253a';
+ const boots=[-1,1].map((d,i)=>'<g id="boot'+i+'">'+group(d*11,-11,1,rect(-7,-27,14,31,5,'#273859')+rect(-10,-11,20,15,5,'#543044')+rect(-10,-15,20,6,3,frost)+oval(3*d,5,13,6,'#422a3d'))+'</g>').join('');
+ return boots+'<g id="jacket">'+group(0,-85,1.08,vasilisa())+fill('M-22-62Q0-72 22-62L34-28Q0-15-34-28Z',coat)+
+ streak('M-30-28Q0-18 30-28',cream,6)+
+ [-1,1].map((d,i)=>'<g id="sleeve'+i+'">'+group(d*24,-57,1,streak('M0 0L'+(d*9)+' 16',red,16)+dot(d*9,19,9,'#276655')+star(d*9,19,.49))+'</g>').join('')+
+ group(-18,-35,.67,holly())+streak('M-22-66Q0-57 22-66','#1a695e',13)+streak('M11-62L17-40','#288366',11)+dot(0,-43,3,gold)+
+ fill('M-32-107Q-34-140-10-138Q21-144 32-108Z','#c02741')+dot(-8,-139,11,frost)+streak('M-29-111Q2-120 29-109',cream,11)+star(6,-128,.65)+
+ '<g id="carryBag" transform="translate(40 -33)">'+streak('M-10 2V-8Q0-22 10-8V2',cocoa,3)+rect(-19,-1,38,32,5,'#ffb32f')+star(0,15,.9,frost)+'</g></g>'
+}
+
+
+const district=$('district'),cityPopup=$('cityPopup'),cityArt=$('cityArt');
+let town=null,streetFrame=0;
+const doorAt=i=>({x:170+(i%3)*310,y:i<3?441:790});
+const giftAt=i=>3*state.h+i;
+const cityButton=(cmd,text,cls='next')=>`<button class="${cls}" data-city="${cmd}">${text}</button>`;
+function placeName(i){
+ if(!town.indoor)return i===3?homes[state.h][0]:routeNames[i];
+ return i<3?items[giftAt(i)].title:['На улицу','Касса','Мастерская'][i-3]
+}
+function placeArt(i){
+ if(!town.indoor)return [apple,iconArt.gift,kasper(),house(),iconArt.orders,iconArt.kitchen][i];
+ return i<3?icons[giftAt(i)]():[dot(0,0,38,ink)+iconArt.back,iconArt.pack,iconArt.gift][i-3]
+}
+function streetGoal(){
+ if(!town.indoor)return state.delivery??1;
+ if(missing().includes(state.sel)&&!paid(state.sel)&&!state.basket.includes(state.sel))return state.sel%3;
+ if(state.basket.length)return 4;
+ const next=missing().find(i=>!paid(i));
+ if(next===undefined)return missing().length?5:3;
+ return (missing().includes(state.sel)&&!paid(state.sel)?state.sel:next)%3
+}
+function nearDoor(){
+ return [0,1,2,3,4,5].find(i=>{
+  const door=doorAt(i);
+  return Math.abs(town.x-door.x)<127&&Math.abs(town.y-door.y)<=100
+ })
+}
+function showCity(indoor=false,arriving=false){
+ stopStreet();
+ const spawn=indoor?(state.basket.includes(state.sel)?doorAt(4):{x:325,y:424}):(arriving?doorAt(1):{x:325,y:411});
+ town={...spawn,indoor,face:1,clock:0,tick:0,walking:false,path:[],keys:new Set(),track:[],cursor:null};
+ town.suggest=streetGoal();
+ if(!district.open)district.showModal();
+ $('cityTitle').textContent=indoor?'Торговый центр':'Снежный город';
+ $('cityTime').textContent=dateText(dayTime());
+ district.querySelector('[data-city="back"]').innerHTML=icon('back');
+ cityPopup.querySelector('.close').innerHTML=icon('close');
+ $('cityMap').innerHTML=mark(iconArt.orders)+'Куда?';
+ const flakes=indoor?'':repeat(110,j=>`<g class="snow" style="animation-delay:-${j%13}s;animation-duration:${6+j%9}s">${dot((j*193)%1400-220,(j*83)%810-160,j%3+1,'white',.8)}</g>`);
+ cityArt.innerHTML=(indoor?passage():townSquare())+
+  '<g id="doors"></g><g id="routeLine" pointer-events="none"></g><g id="waypoint" pointer-events="none"></g>'+
+  '<g id="walker" pointer-events="none">'+oval(0,0,45,11,'#17244155')+'<g id="girlSprite">'+winterGirl()+'</g></g>'+
+  '<g id="pupSprite" pointer-events="none"></g><g pointer-events="none">'+flakes+'</g>';
+ paintDistrict();sizeDistrict();moveSprites();cityControls();
+ streetFrame=requestAnimationFrame(streetTick)
+}
+function paintDistrict(){
+ $('doors').innerHTML=repeat(6,i=>{
+  const door=doorAt(i);
+  return `<g data-place="${i}" transform="translate(${door.x} ${i<3?315:670})"><title>${placeName(i)}</title>${town.indoor?mallDisplay(i):streetShop(i)}${rect(-139,-211,278,249,10,'transparent')}</g>`
+ });
+ $('carryBag').setAttribute('visibility',state.basket.length||missing().some(paid)?'visible':'hidden');
+ $('cityBalance').innerHTML=money(wallet.coins);
+ const badge=$('cityPin');
+ badge.hidden=!town.indoor&&state.delivery==null;
+ badge.setAttribute('aria-label',town.indoor?state.basket.length?'К кассе. В корзине '+state.basket.length+', сумма '+cartPrice():'Выбрать отдел':'Отнести письмо');
+ badge.innerHTML=town.indoor?icon('pack')+state.basket.length+' · '+money(cartPrice()):icon('orders')+placeName(state.delivery??1)
+}
+function sizeDistrict(){
+ if(!town)return;
+ const w=cityArt.clientWidth,h=cityArt.clientHeight;
+ if(!w||!h)return;
+ const scale=Math.max(w/1460,h/1080,Math.min(w/680,h/598));
+ town.width=w/scale;town.height=h/scale;
+ cityCamera()
+}
+function cityCamera(){
+ const {x,y,width:w,height:h}=town;
+ const left=w>1000?(960-w)/2:clamp(x-w*.5,-20,980-w);
+ const top=h>935?(915-h)/2:clamp(y-h*.76,-5,930-h);
+ cityArt.setAttribute('viewBox',[left,top,w,h].join(' '))
+}
+function stopStreet(){
+ cancelAnimationFrame(streetFrame);streetFrame=0;
+ if(town)resetMotion();
+ town=null
+}
+function leaveCity(){
+ if(cityPopup.open)cityPopup.close();
+ stopStreet();district.close();page()
+}
+function resetMotion(){
+ if(!town)return;
+ town.keys.clear();town.cursor=null;town.path=[];town.arrival=null;
+ $('cityStick').firstElementChild.style.transform='';
+ $('routeLine')?.replaceChildren()
+}
+function moveSprites(){
+ const t=town,n=t.walking?1:0,beat=Math.sin(t.clock*13)*n;
+ const transform=(id,v)=>$(id).setAttribute('transform',v);
+ transform('walker',`translate(${t.x} ${t.y})`);
+ transform('girlSprite',`scale(${t.face*.79} .79)`);
+ transform('jacket',`translate(0 ${-Math.abs(beat)*4}) rotate(${beat*3} 0 -49)`);
+ for(let i=0;i<2;i++){
+  const k=beat*(i?1:-1);
+  transform('boot'+i,`translate(${k*10} ${-Math.max(0,k)*11})`);
+  transform('sleeve'+i,`rotate(${k*22} ${i?24:-24} -57)`)
+ }
+ if(!t.track.length)t.track.push({x:t.x-62,y:t.y+19});
+ let p=t.track.at(-1);
+ if(Math.hypot(p.x-t.x,p.y-t.y)>6)t.track.push({x:t.x,y:t.y});
+ while(t.track.length>2&&t.track.slice(1).reduce((d,v,k)=>d+Math.hypot(v.x-t.track[k].x,v.y-t.track[k].y),0)>68)t.track.shift();
+ let dog=t.track[0];
+ transform('pupSprite',`translate(${dog.x} ${dog.y+7}) scale(.65)`);
+ if(t.clock-(t.lastDog??-1)>(n ? .045 : .19)){
+  $('pupSprite').innerHTML=oval(0,0,50,10,'#14254444')+runningDog(t.clock,n,0,'',dog.x>t.x?-1:1);
+  t.lastDog=t.clock
+ }
+}
+function drawTarget(){
+ const t=town,i=t.arrival??t.suggest;
+ const point=doorAt(i);
+ $('waypoint').innerHTML=group(point.x+(nearDoor()===i?94:0),point.y-65,1,'<g class="destination">'+
+  fill('M-28-24H28L0 6Z','#8d3c24')+fill('M-25-27H25L0 0Z','#ffd451')+streak('M-19-24H19',cream,4)+'</g>');
+ if(t.path.length){
+  const d='M'+t.x+' '+t.y+t.path.map(p=>'L'+p.x+' '+p.y).join('');
+  $('routeLine').innerHTML=streak(d,'#235b6485',10)+streak(d,'#fff5b0',6,'stroke-dasharray="6 20" class="pathLight"')
+ }
+}
+// Две улицы соединяют четыре прохода между домами. По ним же идёт автопуть.
+const alleys=[30,325,635,930];
+function lane(x){return alleys.reduce((a,b)=>Math.abs(x-a)<Math.abs(x-b)?a:b)}
+function pavement(x,y){return y<=444||y>=694||Math.abs(x-lane(x))<=22}
+function walkTo(point,id=null){
+ const t=town;
+ if(!t)return;
+ resetMotion();
+ t.receipt=0;t.note='';t.arrival=id;
+ if(id!==null)t.suggest=id;
+ const p={x:clamp(point.x,18,942),y:clamp(point.y,344,850)};
+ if(!pavement(p.x,p.y))p.x=lane(p.x);
+ const row=y=>y<=444?396:y>=694?751:0;
+ const from=row(t.y),to=row(p.y);
+ const via=y=>t.path.push({x:lane(t.x),y});
+ if(!from)via(to||396);
+ if(from&&to&&from!==to){
+  const distance=x=>Math.abs(x-t.x)+Math.abs(x-p.x)+.05*Math.abs(x-480);
+  const x=alleys.reduce((a,b)=>distance(a)<distance(b)?a:b);
+  t.path.push({x,y:from},{x,y:to})
+ }else if(!to)t.path.push({x:p.x,y:from||396});
+ t.path.push(p);
+ drawTarget();cityControls()
+}
+function streetTick(now){
+ const t=town;if(!t)return;
+ streetFrame=requestAnimationFrame(streetTick);
+ const dt=t.tick?Math.min(.06,(now-t.tick)/1000):0;t.tick=now;
+ if(document.hidden||cityPopup.open||outing.open)return;
+ t.clock+=dt;
+ let dx=0,dy=0;
+ const held=(...codes)=>Number(codes.some(key=>t.keys.has(key)));
+ if(t.cursor?.moving){dx=t.cursor.dx;dy=t.cursor.dy}
+ else{dx=held('ArrowRight','KeyD')-held('ArrowLeft','KeyA');dy=held('ArrowDown','KeyS')-held('ArrowUp','KeyW')}
+ const magnitude=Math.hypot(dx,dy),oldX=t.x,oldY=t.y;
+ if(magnitude>.08){
+  const k=dt*340/Math.max(1,magnitude),x=clamp(t.x+dx*k,18,942),y=clamp(t.y+dy*k,344,850);
+  if(pavement(x,t.y))t.x=x;
+  if(pavement(t.x,y))t.y=y;
+  t.note='';t.receipt=0
+ }else if(t.path.length){
+  const p=t.path[0],distance=Math.hypot(p.x-t.x,p.y-t.y),speed=dt*530;
+  if(distance<=speed+.1){t.x=p.x;t.y=p.y;t.path.shift()}
+  else{t.x+=(p.x-t.x)*speed/distance;t.y+=(p.y-t.y)*speed/distance}
+ }
+ t.walking=Math.hypot(t.x-oldX,t.y-oldY)>.01;
+ if(Math.abs(t.x-oldX)>.01)t.face=Math.sign(t.x-oldX);
+ if(t.walking)cityCamera();
+ if(t.walking||t.wasMoving||t.clock-(t.lastDog??0)>.19)moveSprites();
+ t.wasMoving=t.walking;
+ if(!t.path.length&&t.arrival!=null){
+  const id=t.arrival;t.arrival=null;$('routeLine').replaceChildren();visitPlace(id);return
+ }
+ const mode=nearDoor()+':'+!!t.path.length+':'+!!t.receipt+':'+!!t.note;
+ if(mode!==t.previous){
+  if(!t.path.length)$('routeLine').replaceChildren();
+  cityControls()
+ }
+}
+
+function cityControls(){
+ const t=town,near=nearDoor(),bag=state.basket;
+ t.previous=near+':'+!!t.path.length+':'+!!t.receipt+':'+!!t.note;
+ const primary=t.suggest;
+ const route=(i,text,cls)=>cityButton('to'+i,text,cls);
+ let title,desc,buttons='',art=placeArt(primary);
+ const pickGift=missing().find(i=>!paid(i)&&!bag.includes(i));
+ if(t.path.length){
+  title=t.arrival==null?'На прогулке':'Идём · '+placeName(t.arrival);
+  desc='Коснись другого места, чтобы свернуть.';
+  buttons=cityButton('stop','Остановиться','plain')
+ }else if(!t.indoor){
+  const job=state.delivery!=null,mall=primary===1;
+  title=job?'Письмо для доставки':t.note||'Куда пойдём?';
+  desc=job?'Отнеси письмо в '+['магазин','торговый центр','парк'][primary]+' и получи 5 монет.':t.note?'Можно взять ещё письмо на почте.':matchMedia('(pointer:coarse)').matches?'Коснись здания или веди Василису пальцем.':'Нажми на здание или иди стрелками. Почта даёт 5 монет за письмо.';
+  if(t.note)buttons+=route(4,'Ещё письмо','plain');
+  else if(near!==undefined&&near!==primary)buttons+=route(near,near===3?'Домой':near===1?'В ТЦ':placeName(near),'plain');
+  buttons+=route(primary,job?'Доставить':mall?'В торговый центр':placeName(primary))
+ }else if(t.receipt){
+  title='Оплачено!';desc='Наборы в сумке. Собери подарки в мастерской.';
+  buttons=cityButton('map','Ещё выбрать','plain')+route(5,'В мастерскую')
+ }else if(near!==undefined&&near<3){
+  const id=giftAt(near),bought=paid(id),inCart=bag.includes(id);
+  title=items[id].title;art=icons[id]();
+  desc=items[id].who+' · '+(bought?missing().includes(id)?'Куплено':'Уже под ёлкой':inCart?'В корзине':'Набор для сборки');
+  if(bought){
+   if(missing().includes(id))buttons+=cityButton('make'+id,'Собрать');
+   else buttons+=cityButton('map','Выбрать отдел')
+  }else if(inCart)buttons+=cityButton('map','Ещё выбрать','plain');
+  else buttons+=cityButton('add'+id,'В корзину '+money(giftPrice(id)));
+  if(bag.length)buttons+=route(4,'К кассе',inCart?'next':'plain')
+ }else if(near===4&&bag.length){
+  title='Касса · '+bag.length+' из 3';desc='Проверь покупки и оплати их монетами.';
+  buttons=cityButton('map','Ещё выбрать','plain')+cityButton('checkout','К оплате '+money(cartPrice()))
+ }else if(near===5&&missing().some(paid)){
+  const id=preferredPurchase();
+  title='Мастерская';desc=items[id].who+' · '+items[id].title;
+  buttons=cityButton('make'+id,'Собрать подарок')
+ }else{
+  title=t.note||(!missing().length?'Все подарки под ёлкой':bag.length?'В корзине · '+bag.length:pickGift!==undefined?'Найди подарок':'Покупки готовы');
+  desc=primary<3?items[giftAt(primary)].who+' · '+placeName(primary)+'. Коснись витрины.':primary===4?'Нажми «К кассе», чтобы оплатить.':primary===5?'Собери купленные наборы.':'Можно вернуться домой.';
+  if(near===3)buttons+=route(3,'В город','plain');
+  buttons+=primary===3?cityButton('home','Домой'):route(primary,primary<3?'К витрине':primary===4?'К кассе':'В мастерскую')
+ }
+ $('cityFoot').innerHTML='<div class="routeText">'+mark(art)+'<span><b>'+title+'</b><small>'+desc+'</small></span></div><div class="cityBtns">'+buttons+'</div>';
+ drawTarget()
+}
+function placeHint(i){
+ if(!town.indoor)return ['Салаты и корм','Купить подарки','Игры с Каспером','К ёлке','Доставка · +5','Готовить'][i];
+ if(i>=3)return ['В город','В корзине · '+state.basket.length,'Собрать подарок'][i-3];
+ const id=giftAt(i);
+ return items[id].who+' · '+(paid(id)?'Куплено':state.basket.includes(id)?'В корзине':money(giftPrice(id)))
+}
+function citySheet(title,content){
+ resetMotion();$('cityHeading').textContent=title;
+ $('cityList').innerHTML=content;
+ if(!cityPopup.open)cityPopup.showModal();
+ fit(cityPopup)
+}
+function mapPlaces(){
+ citySheet(town.indoor?'Отделы ТЦ':'Куда пойдём?',
+  '<div class="itinerary">'+repeat(6,i=>cityButton('to'+i,mark(placeArt(i))+'<b>'+placeName(i)+'</b><small>'+placeHint(i)+'</small>',i===town.suggest?'recommended':''))+'</div>'+
+  '<p>Выбери место. Василиса и Каспер сами дойдут до входа.</p>')
+}
+function checkout(){
+ if(!state.basket.length){town.note='Корзина пуста';cityControls();return}
+ const shortage=cartPrice()-wallet.coins;
+ citySheet('Касса · '+state.basket.length,state.basket.map(i=>
+  '<div class="tillLine">'+mark(icons[i]())+'<span>'+items[i].title+'<small>'+items[i].who+'</small></span>'+money(giftPrice(i))+
+  '<button data-city="drop'+i+'" aria-label="Убрать '+items[i].title+'">×</button></div>').join('')+
+  '<p>'+(shortage>0?'Не хватает '+shortage+' мон. Корзина подождёт, пока ты заработаешь на почте.':'В кошельке '+wallet.coins+' мон. Останется '+(wallet.coins-cartPrice())+'.')+'</p>'+
+  '<div class="cityTotal">'+(shortage>0?cityButton('job',state.delivery!=null?'Доставить письмо':'Заработать на почте'):cityButton('pay','Оплатить '+money(cartPrice())))+'</div>')
+}
+function preferredPurchase(){
+ const ids=missing().filter(paid);
+ return ids.includes(state.sel)?state.sel:ids[0]
+}
+function visitPlace(i){
+ const t=town;
+ if(!t.indoor){
+  if(i===state.delivery){
+   delete state.delivery;earn(5);save();t.note='Письмо доставлено! +5';t.suggest=streetGoal();paintDistrict();cityControls();return
+  }
+  if(i===4){
+   if(state.delivery==null)state.delivery=Math.floor(Math.random()*3);
+   save();t.suggest=state.delivery;paintDistrict();cityControls();return
+  }
+  if(i===1)return showCity(true);
+  if(i===3)return leaveCity();
+  if(i===5){leaveCity();go('kitchen');return}
+  resetMotion();cityControls();return openTrip(i===0?'market':'walk')
+ }
+ if(i===3)return showCity(false,true);
+ if(i===4){
+  t.suggest=streetGoal();cityControls();return checkout()
+ }
+ if(i===5){
+  const id=preferredPurchase();
+  if(id!==undefined)return workshop(id);
+  t.note=!missing().length?'Все подарки под ёлкой':state.basket.length?'Оплати покупки на кассе':'Сначала купи подарок';
+  t.suggest=state.basket.length?4:streetGoal()
+ }else{
+  const id=giftAt(i);
+  if(missing().includes(id)){state.sel=id;save()}
+  t.suggest=streetGoal()
+ }
+ cityControls()
+}
+function workshop(id){
+ if(!missing().includes(id)||!paid(id))return;
+ state.sel=id;leaveCity();go('order')
+}
+function cityAction(key){
+ if(!town)return;
+ if(key==='map')return mapPlaces();
+ if(key==='pin'){
+  if(town.indoor&&!state.basket.length)return mapPlaces();
+  return cityAction('to'+(town.indoor?4:state.delivery))
+ }
+ if(key==='dismiss'){cityPopup.close();return cityControls()}
+ if(key==='pay')return payForGifts();
+ if(key==='checkout')return checkout();
+ if(key.startsWith('drop')){
+  state.basket=state.basket.filter(i=>i!==+key.slice(4));save();
+  town.suggest=streetGoal();paintDistrict();cityControls();
+  if(state.basket.length)return checkout();
+  cityPopup.close();return
+ }
+ if(cityPopup.open)cityPopup.close();
+ if(key==='job'){showCity(false);return walkTo(doorAt(state.delivery??4),state.delivery??4)}
+ if(key==='stop'){resetMotion();return cityControls()}
+ if(key==='back')return town.indoor?showCity(false,true):leaveCity();
+ if(key==='home')return leaveCity();
+ if(key.startsWith('make'))return workshop(+key.slice(4));
+ if(key.startsWith('to')){
+  const i=+key.slice(2);
+  if(nearDoor()===i){resetMotion();town.note='';town.receipt=0;return visitPlace(i)}
+  return walkTo(doorAt(i),i)
+ }
+ if(key.startsWith('add')){
+  const id=+key.slice(3);
+  if(!town.indoor||id!==giftAt(nearDoor())||paid(id)||!missing().includes(id)||state.basket.includes(id))return;
+  state.sel=id;state.basket.push(id);save();town.suggest=4;
+  paintDistrict();cityControls()
+ }
+}
+district.addEventListener('click',e=>{
+ e.stopPropagation();
+ const b=e.target.closest('[data-city]');
+ if(b)cityAction(b.dataset.city)
+});
+for(const el of [district,cityPopup])el.addEventListener('cancel',e=>{
+ e.preventDefault();e.stopPropagation();cityAction(el===district?'back':'dismiss')
+});
+const walkingKeys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS'];
+district.addEventListener('keydown',e=>{
+ if(!town||cityPopup.open)return;
+ if(walkingKeys.includes(e.code)){
+  e.preventDefault();
+  if(town.path.length)resetMotion();
+  town.keys.add(e.code)
+ }else if(!e.repeat&&(e.code==='KeyE'||e.key==='Enter'&&!e.target.closest('button'))){
+  e.preventDefault();const i=nearDoor();if(i!=null)cityAction('to'+i)
+ }
+});
+window.addEventListener('keyup',e=>town?.keys.delete(e.code));
+window.addEventListener('blur',()=>{if(town)resetMotion()});
+window.addEventListener('resize',()=>{sizeDistrict();fit(cityPopup)});
+const cityField=$('cityField');
+cityField.addEventListener('pointerdown',e=>{
+ if(!town||!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+ resetMotion();
+ const stick=e.target.closest('#cityStick'),r=$('cityStick').getBoundingClientRect();
+ const place=e.target.closest('[data-place]');
+ town.cursor={id:e.pointerId,x:stick?r.x+r.width*.5:e.clientX,y:stick?r.y+r.height*.5:e.clientY,range:r.width*.45,moving:!!stick,dx:0,dy:0,place:place?+place.dataset.place:null};
+ if(e.isTrusted)cityField.setPointerCapture(e.pointerId);
+ updateStick(e)
+});
+function updateStick(e){
+ const p=town?.cursor;if(!p||p.id!==e.pointerId)return;
+ const dx=e.clientX-p.x,dy=e.clientY-p.y,length=Math.hypot(dx,dy);
+ if(!p.moving&&length<8)return;
+ p.moving=true;p.dx=dx/Math.max(length,p.range);p.dy=dy/Math.max(length,p.range);
+ $('cityStick').firstElementChild.style.transform=`translate(${p.dx*p.range*.67}px,${p.dy*p.range*.67}px)`
+}
+cityField.addEventListener('pointermove',updateStick);
+cityField.addEventListener('pointerup',e=>{
+ const p=town?.cursor;if(!p||p.id!==e.pointerId)return;
+ resetMotion();
+ if(p.moving)return;
+ if(p.place!==null)return cityAction('to'+p.place);
+ walkTo(localPoint(cityArt,e))
+});
+for(const type of ['pointercancel','lostpointercapture'])cityField.addEventListener(type,e=>{
+ if(town?.cursor?.id===e.pointerId)resetMotion()
+});
+
+
+arrangeFamily();restorePurchases();if(state.started)save();initScene();page()
 </script></body></html>
